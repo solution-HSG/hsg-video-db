@@ -546,7 +546,7 @@ const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CODE_RE = /^[PHC]\d{3}(-\d+)?$/;
 const KIND = {P:'성과백신', H:'마이크로멘토', C:'기업 맞춤 제작'};
-const STATUSES = ['사용','제작 중','미사용','리뉴얼로 대체됨'];
+const STATUSES = ['사용','제작 중','미사용','리뉴얼로 대체'];
 const isTemp = c => /^T-/.test(c||'');
 const codeBadge = (code, kind) => isTemp(code) ? '<span class="pill warn">제작 중</span>' : `<span class="code ${esc(kind)}">${esc(code)}</span>`;
 const secs = d => { const p = String(d||'').split(':').map(Number); if (p.some(isNaN) || !d) return -1; return p.reduce((a,b)=>a*60+b,0); };
