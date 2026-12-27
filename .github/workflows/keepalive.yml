@@ -12,20 +12,18 @@ jobs:
           curl -fsS -X POST https://kpxhljkpvicffkxcvkeh.supabase.co/functions/v1/api \
             -H 'content-type: application/json' -d '{"action":"ping"}'
       - name: 전체 데이터 백업 (월요일 또는 수동 실행)
+        env:
+          HSG_VIEW_KEY: ${{ secrets.HSG_VIEW_KEY }}
         run: |
           if [ "$(date -u +%u)" != "1" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "백업은 월요일에만 합니다"; exit 0; fi
           python3 - <<'PY'
-          import json, urllib.request
-          KEY = 'sb_publishable_0pBJQyG8r6z_5MFC6X1CdA_Ym5t578m'
-          out = []
-          while True:
-              req = urllib.request.Request(
-                  f'https://kpxhljkpvicffkxcvkeh.supabase.co/rest/v1/docs?select=col,id,data,updated_at&order=col,id&offset={len(out)}&limit=1000',
-                  headers={'apikey': KEY, 'authorization': 'Bearer ' + KEY})
-              rows = json.load(urllib.request.urlopen(req))
-              out += rows
-              if len(rows) < 1000:
-                  break
+          import json, os, urllib.request
+          # DB는 직원용 비밀번호(저장소 Secrets의 HSG_VIEW_KEY)로만 읽을 수 있음
+          req = urllib.request.Request(
+              'https://kpxhljkpvicffkxcvkeh.supabase.co/functions/v1/api',
+              data=json.dumps({'action': 'read'}).encode(),
+              headers={'content-type': 'application/json', 'x-view-key': os.environ['HSG_VIEW_KEY']})
+          out = json.load(urllib.request.urlopen(req))['rows']
           json.dump(out, open('backup.json', 'w'), ensure_ascii=False)
           print('백업 문서 수:', len(out))
           PY

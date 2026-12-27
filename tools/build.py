@@ -156,8 +156,7 @@ AUTH_CSS = '''
 s = rep(s, '</style>', AUTH_CSS + '</style>')
 
 # 7) 런타임 연결 (본문 스크립트보다 먼저)
-head_scripts = ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n'
-                '<script>window.HSG_MODE=%s;</script>\n<script>\n' + runtime + '</script>\n')
+head_scripts = ('<script>window.HSG_MODE=%s;</script>\n<script>\n' + runtime + '</script>\n')
 s = rep(s, '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>',
         '%%RUNTIME%%<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>')
 s = s.rstrip() + '\n</body>\n</html>\n'
@@ -181,28 +180,36 @@ html.locked body>*:not(#gate){visibility:hidden}
 </style>
 <script>
 (function(){
-  var H='2bcb43cbc8f6b7ef66331532881143fcbae60a879db3a8fb853f645bb24c2b3c', K='hsg-view-ok';
-  try{ if(sessionStorage.getItem(K)===H) return; }catch(e){}
+  // 비밀번호는 서버에서 확인 (같은 IP에서 10번 틀리면 10분 잠금). 창을 닫기 전까지만 유지
   document.documentElement.classList.add('locked');
-  function hex(b){ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join(''); }
-  function show(){
-    var g=document.createElement('div'); g.id='gate';
+  var g=null;
+  function unlock(){ if(g){ g.remove(); g=null; } document.documentElement.classList.remove('locked'); }
+  function show(msg){
+    document.documentElement.classList.add('locked');
+    if(g){ if(msg) g.querySelector('.err').textContent=msg; return; }
+    g=document.createElement('div'); g.id='gate';
     g.innerHTML='<form autocomplete="off"><h1>HSG 영상 DB</h1><p>접속 비밀번호를 입력해 주세요.</p><input type="password" aria-label="접속 비밀번호" placeholder="비밀번호" required><button type="submit">들어가기</button><div class="err" role="alert"></div><p class="ct">비밀번호 · DB 문의: AX사업실 영상콘텐츠팀 정혜원 매니저 <a href="mailto:hwjung@hsg.or.kr">hwjung@hsg.or.kr</a></p></form>';
     document.body.appendChild(g);
-    var f=g.querySelector('form'), i=g.querySelector('input'), er=g.querySelector('.err'); i.focus();
-    f.onsubmit=function(e){ e.preventDefault();
-      crypto.subtle.digest('SHA-256', new TextEncoder().encode(i.value.trim())).then(function(b){
-        if(hex(b)===H){ try{ sessionStorage.setItem(K,H); }catch(e){} g.remove(); document.documentElement.classList.remove('locked'); }
-        else { er.textContent='비밀번호가 맞지 않습니다.'; i.select(); }
+    var f=g.querySelector('form'), i=g.querySelector('input'), er=g.querySelector('.err'), bt=g.querySelector('button'); i.focus();
+    if(msg) er.textContent=msg;
+    f.onsubmit=function(e){ e.preventDefault(); bt.disabled=true; er.textContent='';
+      HSG.viewLogin(i.value).then(function(r){ bt.disabled=false;
+        if(r.ok) return unlock();
+        er.textContent = r.network ? '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'
+          : r.locked ? '비밀번호를 10번 잘못 입력해 접속이 막혔습니다. '+r.locked+'분 뒤에 다시 시도해 주세요.'
+          : '비밀번호가 맞지 않습니다.'+(r.left!=null&&r.left<=5?' (남은 기회 '+r.left+'번)':'');
+        i.select();
       });
     };
   }
-  if(document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  function start(){ HSG.checkView().then(function(ok){ ok ? unlock() : show(); }); }
+  window.addEventListener('hsg-need-view', function(){ show('다시 비밀번호를 입력해 주세요.'); });
+  if(document.readyState!=='loading') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
 """
 
 for mode, out in (('staff', ROOT / 'index.html'), ('admin', ROOT / 'admin/index.html')):
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(s.replace('%%RUNTIME%%', (VIEW_GATE if mode == 'staff' else '') + head_scripts % repr(mode)), encoding='utf-8')
+    out.write_text(s.replace('%%RUNTIME%%', head_scripts % repr(mode) + (VIEW_GATE if mode == 'staff' else '')), encoding='utf-8')
     print('wrote', out.relative_to(ROOT), len(s))
