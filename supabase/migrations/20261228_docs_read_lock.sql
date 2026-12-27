@@ -6,6 +6,6 @@ returns table(col text, ver text) language sql stable security definer set searc
 $$;
 revoke all on function public.docs_ver(text[]) from public, anon, authenticated;
 grant execute on function public.docs_ver(text[]) to service_role;
--- (사이트 전환 확인 후 실행) 누구나 읽기 정책 삭제 + 실시간 알림 끄기
--- drop policy if exists "anyone can read" on public.docs;
--- alter publication supabase_realtime drop table public.docs;
+-- 누구나 읽기 정책 삭제 + 실시간 알림 끄기 (2026-12-28 적용)
+drop policy if exists "anyone can read" on public.docs;
+alter publication supabase_realtime drop table public.docs;
