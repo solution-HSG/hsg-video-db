@@ -197,7 +197,7 @@ html.locked body>*:not(#gate){visibility:hidden}
         if(r.ok) return unlock();
         er.textContent = r.network ? '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'
           : r.locked ? '비밀번호를 10번 잘못 입력해 접속이 막혔습니다. '+r.locked+'분 뒤에 다시 시도해 주세요.'
-          : '비밀번호가 맞지 않습니다.'+(r.left!=null&&r.left<=5?' (남은 기회 '+r.left+'번)':'');
+          : '비밀번호가 맞지 않습니다.'+(r.left!=null?' (남은 기회 '+r.left+'번)':'');
         i.select();
       });
     };
