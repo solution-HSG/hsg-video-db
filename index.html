@@ -231,12 +231,12 @@ a.tile:hover{border-color:var(--accent)}
 .cat-slides [contenteditable]:hover{outline-color:rgba(85,52,139,.45)}
 .cat-slides [contenteditable]:focus{outline:2px solid #55348b;background:rgba(255,255,255,.6)}
 .sl-cover .cv-l [contenteditable]:focus{background:rgba(255,255,255,.12)}
-.sl{--pu:#55348b;--pu-soft:#efe9f7;--ink:#26222e;--sub:#6c6676;width:1280px;height:720px;position:relative;overflow:hidden;font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);font-size:16px;line-height:1.5;letter-spacing:-.01em;color-scheme:light}
+.sl{--pu:#55348b;--pu-soft:#efe9f7;--ink:#26222e;--sub:#6c6676;width:1280px;height:720px;position:relative;overflow:hidden;font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--fg);font-size:16px;line-height:1.5;letter-spacing:-.01em;color-scheme:light}
 .sl *{box-sizing:border-box}
 .sl-light{background:#f4f2f8;padding:56px 56px 0}
 .sl .card{background:#fff;border-radius:16px}
 .sl .badge{display:inline-flex;align-items:center;background:var(--pu);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:3px 14px;line-height:1.5}
-.sl-h1{font-size:34px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.sl-h1{font-size:34px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--fg)}
 .sl-foot{position:absolute;left:56px;right:56px;bottom:28px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--sub)}
 .sl-foot b{color:var(--pu);font-weight:700}
 .sl-logo{height:24px}
@@ -276,7 +276,7 @@ a.tile:hover{border-color:var(--accent)}
 .ov-bar i{height:12px;border-radius:999px;display:block;min-width:6px}
 .ov-bar b{font-family:Montserrat,sans-serif;font-weight:800;font-size:15px}
 .ov-desc{margin:auto 0 0;padding-top:14px;font-size:15px;line-height:1.65;color:var(--sub);max-height:90px;overflow:hidden}
-.ov-desc b{color:var(--ink)}
+.ov-desc b{color:var(--fg)}
 /* list */
 .sl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .kick{display:flex;align-items:center;gap:10px;color:var(--sub);font-size:16px;margin-bottom:8px}
@@ -292,7 +292,7 @@ a.tile:hover{border-color:var(--accent)}
 .ls-h b{color:var(--pu);font-size:16px}
 .ls-row{display:grid;grid-template-columns:60px 1fr;gap:8px;padding:12px 22px;border-bottom:1px solid #eeebf2;font-size:15px;line-height:1.4;position:relative}
 .ls-row:last-child{border-bottom:0}
-.dt-meta .in{white-space:nowrap;color:var(--ink);font-weight:600}
+.dt-meta .in{white-space:nowrap;color:var(--fg);font-weight:600}
 .ls-row b{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:var(--pu);padding-top:2px}
 .ls-grid.dense .ls-row{padding:6px 22px;font-size:14px}
 .ls-grid.xdense .ls-row{padding:4px 18px;font-size:13px;line-height:1.3}
@@ -302,7 +302,7 @@ a.tile:hover{border-color:var(--accent)}
 /* reason */
 .rs-meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .rs-meta>b{color:var(--pu);font-size:26px;font-weight:800}
-.legend{display:flex;gap:16px;font-size:15px;color:var(--ink)}
+.legend{display:flex;gap:16px;font-size:15px;color:var(--fg)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
 .rs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
@@ -392,7 +392,7 @@ label.btn.thumb-both,.form label.btn.thumb-both{display:inline-flex;flex-directi
 .cat-slides [data-ph]:empty::before{content:attr(data-ph);color:#b0a8bd;font-weight:400}
 .sl-cover.sl-end .cv-sub{max-width:520px}
 .qt-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:16px;color:var(--sub)}
-.qt-meta b{color:var(--ink)}
+.qt-meta b{color:var(--fg)}
 .qt-table{margin-top:28px;padding:6px 0;overflow:hidden}
 .qt-row{display:grid;grid-template-columns:110px minmax(0,2.2fr) 150px 100px 120px 130px 170px;gap:12px;align-items:center;padding:16px 28px;border-bottom:1px solid #eeebf2;font-size:16px}
 .qt-row:last-child{border-bottom:0}
@@ -498,12 +498,12 @@ button.kpi[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ac,var(--accent)) ins
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
 .filters .seg{display:inline-flex;background:#e4e7ee;border-radius:10px;padding:3px;gap:2px}
 .filters .seg button{white-space:nowrap;border:0;background:transparent;padding:7px 14px;border-radius:8px;font-size:13.5px;color:#5b6478;cursor:pointer;font-weight:500;box-shadow:none}
-.filters .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(20,33,58,.12)}
+.filters .seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);font-weight:700;box-shadow:0 1px 2px rgba(20,33,58,.12)}
 .filters .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .filters .fsep{width:1px;height:22px;background:#d6dae2;margin:0 4px}
 .fpill{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border-radius:999px;background:var(--surface);border:1px solid #dde1e8;font-size:13.5px;color:#5b6478;cursor:pointer;max-width:260px}
 .fpill>span{flex:none}
-.fpill select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa1b2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right center;padding:0 16px 0 0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:none;min-width:0;max-width:190px;text-overflow:ellipsis;width:auto;field-sizing:content}
+.fpill select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa1b2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right center;padding:0 16px 0 0;font:inherit;font-weight:600;color:var(--fg);cursor:pointer;box-shadow:none;min-width:0;max-width:190px;text-overflow:ellipsis;width:auto;field-sizing:content}
 .fpill select:focus{outline:none}
 .fpill:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
 .fpill.on{border-color:#2f6fd0;background:#eef4fd}.fpill.on select{color:#1d55a8}
@@ -528,6 +528,26 @@ button.kpi[data-oa]{background:color-mix(in srgb,var(--ac,#6b7785) 88%,#000);col
 button.kpi[data-oa] span{color:rgba(255,255,255,.88);font-weight:600}
 button.kpi[data-oa]:hover{filter:brightness(1.07)}
 button.kpi[data-oa][aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px color-mix(in srgb,var(--ac,#6b7785) 88%,#000)}
+.ovw{display:flex;gap:12px;margin-bottom:14px;align-items:stretch}
+.ovw-tot{width:290px;flex:none;background:var(--nav);color:#fff;border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-1)}
+.ovw-tot .l{font-size:13px;color:#a7acb8}.ovw-tot .l em{font-style:normal;font-size:11.5px;color:#6f7584;margin-left:6px}
+.ovw-tot .n{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:2px 0 10px}
+.ovw-k{display:flex;width:calc(100% + 20px);align-items:center;justify-content:space-between;margin:0 -10px;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:#c9cdd6;font-size:13.5px;cursor:pointer;box-shadow:none;text-align:left}
+.ovw-k b{color:#fff;font-weight:700}.ovw-k span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:2px}
+.ovw-k:hover{background:rgba(255,255,255,.05)}.ovw-k[aria-pressed="true"]{background:var(--nav-2);color:#fff;font-weight:600}
+.ovw-k:focus-visible,.ovw-a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ovw-area{flex:1;min-width:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow-1);display:flex;flex-direction:column;overflow:hidden}
+.ovw-area .h{padding:14px 20px;font-size:14px;font-weight:600;color:var(--muted);display:flex;align-items:baseline;gap:6px;border-bottom:1px solid var(--hair)}
+.ovw-area .h b{color:var(--fg)}.ovw-area .h small{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted)}
+.ovw-area .cols{display:flex;flex:1}
+.ovw-a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:14px 20px 16px;border:0;border-right:1px solid var(--hair);border-radius:0;background:transparent;color:var(--fg);cursor:pointer;box-shadow:none;text-align:left;font:inherit}
+.ovw-a:last-child{border-right:0}
+.ovw-a span{font-size:13px;color:var(--muted)}.ovw-a b{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.ovw-a small{font-size:11.5px;color:var(--muted)}
+.ovw-a i{display:block;width:100%;height:4px;border-radius:2px;background:var(--sunk);margin-top:10px}.ovw-a i u{display:block;height:100%;border-radius:2px;background:var(--ac)}
+.ovw-a:hover{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+.ovw-a[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 9%,transparent)}.ovw-a[aria-pressed="true"] span{color:var(--ac);font-weight:700}
+@media (max-width:900px){.ovw{flex-direction:column}.ovw-tot{width:auto}.ovw-area .cols{flex-wrap:wrap}.ovw-a{flex:1 1 50%;border-bottom:1px solid var(--hair)}.ovw-area .h small{display:none}}
 
 .linkish{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
 .login-wrap{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:200;padding:16px}
@@ -992,9 +1012,12 @@ function viewSearch(){
   const hUsed = used.filter(v=>v.kind==='H');
   const aN = a => hUsed.filter(v=>a==='-' ? !v.area : v.area===a).length;
   $('#app').innerHTML = `
-  <div class="kpis">
-    <div class="kpi total"><span>사용 중</span><b>${used.length}</b><small>마이크로멘토 ${kN('H')} · 성과백신 ${kN('P')} · 기업 맞춤 제작 ${kN('C')}</small></div>
-    ${[...AREAS,'-'].map(a=>{ const n=aN(a); if(a==='-'&&!n) return ''; return `<button type="button" class="kpi" data-oa="${esc(a)}" style="${areaVar(a)}" aria-pressed="${S.f.area===a}" title="${a==='-'?'영역 미지정':a} 마이크로멘토만 보기"><span>${a==='-'?'영역 미지정':esc(a)}</span><b>${n}</b></button>`; }).join('')}
+  <div class="ovw">
+    <div class="ovw-tot"><div class="l">전체 영상<em>사용 중</em></div><div class="n">${used.length}</div>
+      ${[['H',KIND.H,'#5b93e6'],['P',KIND.P,'#9aa3b5'],['C',KIND.C,'#c6cbd6']].map(([k,t,c])=>`<button type="button" class="ovw-k" data-ok="${k}" style="--c:${c}" aria-pressed="${S.f.kind===k}"><span>${esc(t)}</span><b>${kN(k)}</b></button>`).join('')}</div>
+    <div class="ovw-area"><div class="h">${esc(KIND.H)} <b>${hUsed.length}편</b> 영역별<small>누르면 해당 영역만 보기</small></div>
+      <div class="cols">${[...AREAS,'-'].map(a=>{ const n=aN(a); if(a==='-'&&!n) return ''; const pct=hUsed.length?Math.round(n/hUsed.length*100):0;
+        return `<button type="button" class="ovw-a" data-oa="${esc(a)}" style="${areaVar(a)||'--ac:#9aa1b2'}" aria-pressed="${S.f.area===a}" title="${a==='-'?'영역 미지정':esc(a)} ${esc(KIND.H)}만 보기"><span>${a==='-'?'영역 미지정':esc(a)}</span><b>${n}</b><small>${esc(KIND.H)}의 ${pct}%</small><i><u style="width:${pct}%"></u></i></button>`; }).join('')}</div></div>
   </div>
   <div class="searchrow"><div class="q"><input id="q" type="search" placeholder="일련번호, 제목, 내용, 고객사로 검색" value="${esc(S.q)}" aria-label="검색어"></div>
     <select id="sort" aria-label="정렬" style="width:auto">${opt('code','번호순',S.sort)}${opt('new','최신 제작순',S.sort)}${opt('old','오래된 순',S.sort)}${opt('long','길이 긴 순',S.sort)}${opt('short','길이 짧은 순',S.sort)}</select></div>
@@ -1017,6 +1040,7 @@ function viewSearch(){
   $('#sort').onchange=e=>{S.sort=e.target.value; render();};
   document.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{S.f.kind=b.dataset.fk;S.shown=60;render();});
   $('#fArea').onchange=e=>{S.f.area=e.target.value;S.shown=60;render();};
+  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ok; S.f.kind = S.f.kind===k ? '' : k; if(k!=='H') S.f.area=''; S.shown=60; render(); });
   document.querySelectorAll('[data-oa]').forEach(b=>b.onclick=()=>{ const a=b.dataset.oa; if(S.f.area===a){ S.f.area=''; } else { S.f.area=a; S.f.kind='H'; S.f.status='사용'; } S.shown=60; render(); });
   $('#fModule').onchange=e=>{S.f.module=e.target.value;S.shown=60;render();};
   $('#fInst').onchange=e=>{S.f.inst=e.target.value;S.shown=60;render();};
