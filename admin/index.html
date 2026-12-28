@@ -62,8 +62,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
 .searchrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .searchrow .q{flex:1 1 320px;min-width:0}
 .searchrow .q input{font-size:15px;padding:10px 12px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.filters label{display:flex;flex-direction:column;gap:4px}
 .resultbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;color:var(--muted);font-size:13px}
 .list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .codes{display:flex;flex-wrap:wrap;gap:4px}
@@ -494,10 +492,22 @@ main.wrap{padding-top:26px}
 .kpi b{font-size:26px;font-weight:700}
 button.kpi:hover{box-shadow:0 0 0 1px var(--ac,var(--accent)) inset,var(--shadow-1)}
 button.kpi[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ac,var(--accent)) inset,var(--shadow-1)}
-.searchrow input,.searchrow select,.filters select{border:0;background:var(--surface);border-radius:12px;padding:10px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 1px rgba(16,24,40,.05)}
-.searchrow input:focus,.searchrow select:focus,.filters select:focus{box-shadow:0 0 0 2px var(--accent)}
+.searchrow input,.searchrow select{border:0;background:var(--surface);border-radius:12px;padding:10px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 1px rgba(16,24,40,.05)}
+.searchrow input:focus,.searchrow select:focus{box-shadow:0 0 0 2px var(--accent)}
 .searchrow .q input{padding:13px 18px;font-size:15px}
-.filters{gap:8px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.filters .seg{display:inline-flex;background:#e4e7ee;border-radius:10px;padding:3px;gap:2px}
+.filters .seg button{white-space:nowrap;border:0;background:transparent;padding:7px 14px;border-radius:8px;font-size:13.5px;color:#5b6478;cursor:pointer;font-weight:500;box-shadow:none}
+.filters .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(20,33,58,.12)}
+.filters .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.filters .fsep{width:1px;height:22px;background:#d6dae2;margin:0 4px}
+.fpill{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border-radius:999px;background:var(--surface);border:1px solid #dde1e8;font-size:13.5px;color:#5b6478;cursor:pointer;max-width:260px}
+.fpill>span{flex:none}
+.fpill select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa1b2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right center;padding:0 16px 0 0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:none;min-width:0;max-width:190px;text-overflow:ellipsis;width:auto;field-sizing:content}
+.fpill select:focus{outline:none}
+.fpill:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.fpill.on{border-color:#2f6fd0;background:#eef4fd}.fpill.on select{color:#1d55a8}
+@media (max-width:640px){.filters .fsep{display:none}.filters .seg{width:100%}.filters .seg button{flex:1;padding:7px 4px;font-size:12.5px}}
 .label{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
 .list{border:0;border-radius:16px;box-shadow:var(--shadow-2)}
 .row{border-top:1px solid var(--hair);padding:12px 18px}
@@ -949,11 +959,12 @@ function viewSearch(){
   <div class="searchrow"><div class="q"><input id="q" type="search" placeholder="일련번호, 제목, 내용, 고객사로 검색" value="${esc(S.q)}" aria-label="검색어"></div>
     <select id="sort" aria-label="정렬" style="width:auto">${opt('code','번호순',S.sort)}${opt('new','최신 제작순',S.sort)}${opt('old','오래된 순',S.sort)}${opt('long','길이 긴 순',S.sort)}${opt('short','길이 짧은 순',S.sort)}</select></div>
   <div class="filters">
-    <label><span class="label">구분</span><select id="fKind">${opt('','전체',S.f.kind)}${opt('H',KIND.H,S.f.kind)}${opt('P',KIND.P,S.f.kind)}${opt('C',KIND.C,S.f.kind)}</select></label>
-    <label><span class="label">영역</span><select id="fArea">${opt('','전체',S.f.area)}${AREAS.map(a=>opt(a,a,S.f.area)).join('')}${opt('-','(미지정)',S.f.area)}</select></label>
-    <label><span class="label">과정명</span><select id="fModule">${opt('','전체',S.f.module)}${mods.map(m=>opt(m.id,m.name,S.f.module)).join('')}</select></label>
-    <label><span class="label">강사</span><select id="fInst">${opt('','전체',S.f.inst)}${S.instructors.map(i=>opt(i.id, i.name? `${i.id} · ${i.name}`: i.id, S.f.inst)).join('')}${opt(NO_INST,'없음',S.f.inst)}</select></label>
-    <label><span class="label">상태</span><select id="fStatus">${opt('','전체',S.f.status)}${STATUSES.map(s=>opt(s,s,S.f.status)).join('')}</select></label>
+    <div class="seg" role="group" aria-label="구분">${[['','전체'],['H',KIND.H],['P',KIND.P],['C',KIND.C]].map(([k,t])=>`<button type="button" data-fk="${k}" aria-pressed="${S.f.kind===k}">${esc(t)}</button>`).join('')}</div>
+    <span class="fsep" aria-hidden="true"></span>
+    <label class="fpill${S.f.area?' on':''}"><span>영역</span><select id="fArea" aria-label="영역">${opt('','전체',S.f.area)}${AREAS.map(a=>opt(a,a,S.f.area)).join('')}${opt('-','(미지정)',S.f.area)}</select></label>
+    <label class="fpill${S.f.module?' on':''}"><span>과정명</span><select id="fModule" aria-label="과정명">${opt('','전체',S.f.module)}${mods.map(m=>opt(m.id,m.name,S.f.module)).join('')}</select></label>
+    <label class="fpill${S.f.inst?' on':''}"><span>강사</span><select id="fInst" aria-label="강사">${opt('','전체',S.f.inst)}${S.instructors.map(i=>opt(i.id, i.name? `${i.id} · ${i.name}`: i.id, S.f.inst)).join('')}${opt(NO_INST,'없음',S.f.inst)}</select></label>
+    <label class="fpill${S.f.status!=='사용'?' on':''}"><span>상태</span><select id="fStatus" aria-label="상태">${opt('','전체',S.f.status)}${STATUSES.map(s=>opt(s,s,S.f.status)).join('')}</select></label>
   </div>
   <div class="resultbar"><span><b>${res.length}</b>개 영상${S.q||S.f.kind||S.f.area||S.f.module||S.f.inst?' 검색됨':''}</span>
     ${(S.q||S.f.kind!=='H'||S.f.area||S.f.module||S.f.inst||S.f.status!=='사용')?'<button class="ghost" id="reset">필터 초기화</button>':''}</div>
@@ -964,7 +975,7 @@ function viewSearch(){
   ${res.length>S.shown?`<div class="more"><button id="more">${res.length-S.shown}개 더 보기</button></div>`:''}`;
   const q=$('#q'); q.oninput=()=>{ S.q=q.value; S.shown=60; clearTimeout(viewSearch.t); viewSearch.t=setTimeout(()=>{ const pos=q.selectionStart; render(); const n=$('#q'); n.focus(); n.setSelectionRange(pos,pos); },180); };
   $('#sort').onchange=e=>{S.sort=e.target.value; render();};
-  $('#fKind').onchange=e=>{S.f.kind=e.target.value;S.shown=60;render();};
+  document.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{S.f.kind=b.dataset.fk;S.shown=60;render();});
   $('#fArea').onchange=e=>{S.f.area=e.target.value;S.shown=60;render();};
   document.querySelectorAll('[data-oa]').forEach(b=>b.onclick=()=>{ const a=b.dataset.oa; if(S.f.area===a){ S.f.area=''; } else { S.f.area=a; S.f.kind='H'; S.f.status='사용'; } S.shown=60; render(); });
   $('#fModule').onchange=e=>{S.f.module=e.target.value;S.shown=60;render();};
