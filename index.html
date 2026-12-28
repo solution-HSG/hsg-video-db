@@ -518,7 +518,6 @@ button.kpi[data-oa]{background:color-mix(in srgb,var(--ac,#6b7785) 88%,#000);col
 button.kpi[data-oa] span{color:rgba(255,255,255,.88);font-weight:600}
 button.kpi[data-oa]:hover{filter:brightness(1.07)}
 button.kpi[data-oa][aria-pressed="true"]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px color-mix(in srgb,var(--ac,#6b7785) 88%,#000)}
-.sb-table{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px}.sb-table table{width:100%;border-collapse:collapse;font-size:12.5px}.sb-table th,.sb-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.sb-table th{position:sticky;top:0;background:var(--surface)}
 
 .linkish{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
 .login-wrap{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:200;padding:16px}
@@ -1838,79 +1837,16 @@ function viewAdmin(){
         <a class="tile" href="#check"><span class="label">확인 필요</span><b style="color:var(--warn)">${nCheck}</b><span class="hint">목록 열기 →</span></a>
       </div></section>
     <div class="grid2">${statInstructors()}${statModules()}</div>
-    ${S.canWrite?scriptBulkCard():''}
     <div class="card"><h2>강사</h2><p class="hint" style="margin:0">비메오 태그와 같은 이니셜을 씁니다. 이름은 화면 표시용입니다.</p>
       <div class="inst-grid">${S.instructors.map(i=>`<label class="inst-cell"><span class="mono">${esc(i.id)}</span><input data-iname="${esc(i.id)}" value="${esc(i.name)}" placeholder="이름" aria-label="${esc(i.id)} 이름" ${S.canWrite?'':'disabled'}></label>`).join('')}</div>
       ${S.canWrite?`<form class="actions" id="instForm"><input id="newInst" placeholder="새 이니셜 (예: KJH)" maxlength="6" style="flex:1;min-width:0;text-transform:uppercase"><button type="submit">추가</button></form>`:''}</div>
   </div>`;
   $('#modMore')?.addEventListener('click',()=>{ S.modAll=!S.modAll; render(); });
-  bindScriptBulk();
   document.querySelectorAll('[data-iname]').forEach(el=>el.addEventListener('change',async()=>{ try{ await S.db.doc('instructors/'+el.dataset.iname).update({name:el.value.trim()}); toast('저장됨'); }catch(err){writeFail(err);} }));
   $('#instForm')?.addEventListener('submit',async e=>{ e.preventDefault(); const v=$('#newInst').value.trim().toUpperCase();
     if(!/^[A-Z]{2,6}$/.test(v)){ toast('이니셜은 영문 2~6자로 입력해 주세요'); return; }
     if(S.instructors.some(i=>i.id===v)){ toast('이미 있는 이니셜입니다'); return; }
     try{ await S.db.doc('instructors/'+v).set({name:'',active:true}); toast(v+' 추가됨'); }catch(err){writeFail(err);} });
-}
-
-/* ---------- 스크립트 일괄 등록 (2026-12 한 번 쓰는 용도) ---------- */
-// 파일 이름 → [넣을 영상 번호들, 예상 글자 수]. 확인이 필요한 파일(대조표 노란 줄)은 빠져 있음
-const SCRIPT_MAP = {"H001_0강_블렌디드러닝 소개.docx":[["H001"],533],"H002_1강_요구는 가짜 욕구가 진짜.docx":[["H002"],3083],"H003_2강_크리에이티브 옵션.docx":[["H003"],4335],"H004_3강_내기를 걸어라.docx":[["H004"],3238],"H005_4강_애드.docx":[["H005"],2732],"H006_5강_협상은 주고 받는 것이 아니다.docx":[["H006"],3465],"H007_1강_갈등원인.docx":[["H007"],3874],"H008_2강_다름충돌.docx":[["H008"],4361],"H009_3강_이익충돌.docx":[["H009"],5456],"H010_4강_구조충돌.docx":[["H010"],4557],"H011_5강_해석충돌.docx":[["H011"],4208],"H012_1강_면접관이 가져야 할 지식.docx":[["H012"],3924],"H013_2강_면접관이 가져야 할 스킬.docx":[["H013"],3766],"H014_3강_면접관이 가져야 할 태도.docx":[["H014"],4317],"H015-1_전략적 목표수립(팀장 ver.).docx":[["H015-1"],11613],"H015-2_성과관리.docx":[["H015-2"],26400],"H015_1강_전략적목표수립.docx":[["H015"],11502],"H016_2강_상시피드백.docx":[["H016"],6878],"H017_3강_성과평가핵심원칙.docx":[["H017"],8010],"H018_신임리더가 세달 안에 해야 하는 것은.docx":[["H018"],1584],"H019_신임리더가 꼭 해야 하는 3가지.docx":[["H019"],3254],"H020-1_합리적인 의사결정 Tool AHP.docx":[["H020-1"],5870],"H020_'감'이 아닌 '툴'로 결정하는 법.docx":[["H020","P018"],4394],"H021-1_사람은 무엇으로 움직이는가-동기부여 리더십.docx":[["H021-1"],7301],"H021_제대로 인정하는 3가지 방법.docx":[["H021~2"],3039],"H021_제대로 인정하는 법.docx":[["H021","P053"],3310],"H024_Q.갑작스러운 업무에 책임감을 갖게 하려면.docx":[["H024"],1755],"H025_좋은 사람에서 좋은 리더로 도약하려면.docx":[["H025"],1552],"H026_마음을 주고받는 공감토크 기술.docx":[["H026"],1383],"H027_미움받을 용기_하드톡.docx":[["H027"],1592],"H029_리더의 자존심보다 중요한 것은.docx":[["H029"],1892],"H030_리더보다 연차 높은 구성원을 존중하며 이끄는 법.docx":[["H030"],1805],"H031_까칠한 상사 나 하기 나름.docx":[["H031"],2048],"H033_세대간 다름을 인정.docx":[["H033"],2308],"H034_밀레니얼과 회식_부담보다는 매력으로.docx":[["H034"],1861],"H035_편애한다는 오해는 불편해.docx":[["H035"],2398],"H036_권한위임을 부담스러워하는 직원_어떡하죠.docx":[["H036"],1455],"H040_하찮은 일의 괜찮은 가치를 발견해 주는 눈.docx":[["H040"],1342],"H042_자기개발_마음은 굴뚝인데 시간이 없다면.docx":[["H042"],1674],"H043_권한위임_어디까지 해봤니.docx":[["H043"],2303],"H045_협알못 구성원에게 3장의 레드카드.docx":[["H045"],2083],"H046_시니컬한 그대를 하이파이브하게 하리라.docx":[["H046"],1760],"H047_번아웃 조직을 살려내는 소생술.docx":[["H047"],1315],"H048_미루기를 이루기로 바꿔주는 도전안전망.docx":[["H048"],2374],"H050_위기 혹은 기회, 뭘 고르시겠어요.docx":[["H050","P012"],2318],"H051_고객 관점으로 성과를 내는 3가지 방법.docx":[["H051~2"],3197],"H051_고객은 나와 다르다.docx":[["H051","P013"],3394],"H052_품질을 챙겨라!.docx":[["H052","P014"],1971],"H052_품질을 챙기는 3가지 방법.docx":[["H052~2"],1959],"H053_본질을 해결하자.docx":[["H053","P020"],1856],"H054_본질을 먼저 생각하라.docx":[["H054","P016"],2104],"H054_본질을 묻는 3가지 질문.docx":[["H054~2"],2053],"H055_좋은 결정이 좋은 결과를 만듭니다.docx":[["H055","P017"],3156],"H056_'제대로' 말해야 '제대로' 이해한다.docx":[["H056","P095"],2510],"H057_건강한 Work Diet를 위한 3가지.docx":[["H057","P019"],3108],"H058_전략적으로 일하게 하라.docx":[["H058","P021"],2703],"H059_목표 수립의 Frame을 활용하라.docx":[["H059","P022"],2736],"H060_'보너스'를 주세요!.docx":[["H060","P023"],2753],"H061_'한 걸음씩'만 바뀌도록 이끌자.docx":[["H061","P024"],2272],"H063_납득할 수 있는 평가를 하려면.docx":[["H063","P026"],2564],"H064_7;3의 법칙을 기억하세요!.docx":[["H064","P027"],2608],"H065_갈등을 활용하는 방법.docx":[["H065","P028"],2642],"H066_Rule Change 하라!.docx":[["H066"],2266],"H066_사람이 아닌 조직의 룰을 바꿔라.docx":[["P029"],2221],"H067_까다로운 2가지 상황해결을 위한 tip.docx":[["H067","P030"],1994],"H068_맡겨야 커진다.docx":[["H068","P031"],2624],"H069_정보는 공유하는 것이 힘이다.docx":[["H069","P032"],2209],"H070_직접 봐야 관리할 수 있다.docx":[["H070","P033"],1735],"H071_통보가 아닌 정보를 주세요!.docx":[["H071","P034"],2593],"H072_상사의 니즈에 집중하라!.docx":[["H072","P035"],2053],"H073_남과 달라야 한다.docx":[["H073","P036"],2222],"H074_낙천과 긍정은 다르다!.docx":[["H074","P037"],1532],"H075_되고 싶은 모습을 먼저 그려보세요!.docx":[["H075","P038"],3391],"H076_리더로서 자신감 찾는 법.docx":[["H076","P039"],1207],"H077_다르게 생각하라.docx":[["H077","P040"],2083],"H078_호기심을 가져 보세요!.docx":[["H078","P041"],2859],"H079_다시 튀어오르는 힘, 회복탄력성!.docx":[["H079","P042"],1871],"H080_내 '진짜' 마음을 들여다 보세요.docx":[["H080","P043"],2725],"H081_'거울'에게 물어보세요.docx":[["H081","P044"],1636],"H082_내감정의주인은누구.docx":[["H082","P045"],2254],"H083_'주는 사람'이 되자.docx":[["H083","P046"],1914],"H084_'11초'만 생각해 보세요.docx":[["H084","P047"],2846],"H085_OO게임을 잘하자!.docx":[["H085","P048"],1738],"H086_ARC를 자극하라.docx":[["H086","P049"],2580],"H087_'그들' 관점에서 피드백하라.docx":[["H087"],2035],"H087_구성원의 관점에서 피드백하라.docx":[["P050"],1985],"H088_작은 성공을 맛보게 하라.docx":[["H088","P051"],2247],"H089_'미래'를 물어라.docx":[["H089","P052"],1720],"H090_인내비용을 높여라.docx":[["H090","P096"],1864],"H091_'제대로' 시키자!.docx":[["H091","P054"],2294],"H094_승진대상자를 '특별' 관리하는 법.docx":[["H094","P057"],2859],"H095_결과보다 과정이다.docx":[["H095","P058"],1796],"H096_밝히고 존중하라.docx":[["H096","P059"],2593],"H097_실적 아닌 '성과'가 신뢰를 만든다.docx":[["H097","P060"],2498],"H098_일을 통해 성장시켜라!.docx":[["H098","P062"],2130],"H099_Best보다 Right가 중요하다.docx":[["H099","P063"],1782],"H100_의식적으로 의식하라.docx":[["H100","P064"],2245],"H101_협력을 이끌어 내는 3가지 방법.docx":[["H101","P065"],2070],"H103_아이디어보다 중요한 건 결과다.docx":[["H103","P067"],2460],"H104_실패에서 배우자.docx":[["H104","P068"],2594],"H105_핵심가치를 업무에 활용하자.docx":[["H105","P069"],3090],"H106_우리 조직에는 등대가 있습니까.docx":[["H106","P070"],2237],"H107_두 마리 토끼를 잡으려면.docx":[["H107","P071"],1850],"H108_내가 잘하는 것을 하자.docx":[["H108","P072"],2239],"H109_세상을 DNA 하자.docx":[["H109","P073"],2262],"H110_속도보다 방향이 중요하다.docx":[["H110","P074"],2236],"H111_전략은 남을 알고 나를 아는 것!.docx":[["H111","P076"],2244],"H112_MVP를 찾아 보세요!.docx":[["H112","P075"],2646],"H113_변화는 감정이다.docx":[["H113","P077"],1667],"H114_변화는 프로세스다.docx":[["H114","P078"],2689],"H115_변화는 환경이다.docx":[["H115","P079"],2623],"H116_당신은 구성원의 적인가요, 아군인가요.docx":[["H116","P080"],2133],"H117_문제는 나의 Frame이다!.docx":[["H117","P081"],2416],"H118_점 하나의 큰 차이, '너'와 '나'.docx":[["H118","P082"],1488],"H119_'쿨'함이 필요하다.docx":[["H119","P083"],2517],"H120_인싸가 되기 위한 3가지 방법.docx":[["H120","P084"],2019],"H121_정신력은 버티는 힘이 아니다.docx":[["H121","P085"],2273],"H122_건강하게 경쟁하는 조직 만들기.docx":[["H122","P086"],2458],"H123_대접받고 있다고 느끼게 하라.docx":[["H123","P087"],2327],"H124_라이프 관리도 리더의 역할이다.docx":[["H124","P088"],1902],"H125_만장일치의 함정을 벗어나라.docx":[["H125","P089"],2582],"H126_편해야 말한다.docx":[["H126","P090"],2710],"H127_조직 내 부정 정서를 관리하려면.docx":[["H127","P091"],2437],"H128_먼저 취약점을 오픈하세요!.docx":[["H128","P092"],1778],"H129_친구 따라 강남 가게 하자.docx":[["H129","P093"],2975],"H130_설득력을 키우는 3가지 원칙.docx":[["H130","P094"],2995],"H131_아젠다를만들어라.docx":[["H131","P015"],3075],"H133_1on1 덕분에 리더의 성과가 좋아진다면.docx":[["H133","P097"],2347],"H134_3가지 S로 세련되게 거절하세요.docx":[["H134"],2212],"H135_BIG 스토리텔링을 활용하세요.docx":[["H135"],2052],"H136_업무우선순위를 조율하는 QCT 활용법.docx":[["H136"],2159],"H137_지피지기를 넘어 지피지'팀'이 필요합니다.docx":[["H137"],1863],"H138_불평을 활용해보세요.docx":[["H138","P100"],2441],"H139_우리 조직의 '멈추는 기준'을 만들어보세요!.docx":[["H139"],2805],"H140_좋은 실패에서 배우세요.docx":[["H140","P101"],2180],"H141_'업무적' 친밀감을 쌓기 위한 5가지 질문.docx":[["H141","P102"],1947],"H142_터널비전에서 벗어나세요!.docx":[["H142"],2051],"H143_팀 회식 말고 팀 '회고'를 추천합니다.docx":[["H143","P103"],2193],"H144_준비된 주변의 동료를 활용하세요.docx":[["H144"],3105],"H145_안해도 될 회의는 과감히 없애주세요!.docx":[["H145"],2590],"H146_'프레임'으로 해법을 찾아보세요.docx":[["H146"],2231],"H147_알찬 회의를 위해 기억해야 할 3W.docx":[["H147"],2035],"H148_ARCS 요청법을 사용해보세요.docx":[["H148"],3116],"H149_TMB로 원인을 정의하세요.docx":[["H149","P099"],2350],"H150_지옥길 아닌 비단길로 만들어 주려면.docx":[["H150"],2335],"H151_4A 피드백 방법.docx":[["H151"],2064],"H152_3개의 방을 만들어 보세요.docx":[["H152"],1823],"H153_중간보고의 3가지 원칙.docx":[["H153"],2312],"H154_강점의 '그늘'에 주목하세요.docx":[["H154"],1718],"H155_PREP을 활용해 설득해보세요.docx":[["H155","P098"],1988],"H156_나만의 '멘토'를 만들어 보세요.docx":[["H156"],1911],"H157_내 감정에 이름표를 달아주세요.docx":[["H157"],4136],"H158_'킹핀'을 찾아 공략해보세요.docx":[["H158"],2651],"H159_함께해서 힘이 되는 동료를 만들어 보세요.docx":[["H159"],2357],"H160_자율적인 조직 만들기(feat.성과).docx":[["H160"],2280],"H161_정서관리를 통한 마음 챙기기.docx":[["H161","P104"],2798],"H162_성장을 이끄는 3S를 챙겨주세요.docx":[["H162","P105"],2013],"H163_상대의 동기성향 맞춤화법으로 말하기.docx":[["H163","P106"],2366],"H164_관심과 애정어린 관찰이 필요합니다.docx":[["H164","P107"],2073],"H165_스트레스와 마주해 이겨내는 법.docx":[["H165"],3950],"H166_일잘러의 2가지 역량.docx":[["H166"],3212],"H167_고유함으로 인정해주세요.docx":[["H167","P108"],2168],"H168_나를 향한 기대치를 관리하라.docx":[["H168"],2983],"H169_긍정정서와 더 자주 마주쳐보세요.docx":[["H169","P109"],3410],"H170_완벽주의의 덫에서 벗어나는 방법.docx":[["H170"],3550],"H171_Giver가 되는 3단계 화법.docx":[["H171"],1973],"H172_문제상황 보고의 핵심 4가지 (2).docx":[["H172"],2504],"H173_효과적인업무배분을위한3가지키워드.docx":[["H173","P110"],2530],"H174_문제의 본질을 꿰뚫는 두 가지 관점.docx":[["H174","P111"],2690],"H175_협력의 가치를 높이는 태그 활용법.docx":[["H175"],3317],"H176_사일로를 넘어, 협업을 위한 소통법.docx":[["H176"],2691],"H177_상대의 마음을 여는 경청의 힘.docx":[["H177","P112"],2340],"H178_FIT하게 요청하라.docx":[["H178","P113"],2536],"H179_협업에 소극적인 구성원과 함께 일하는 법.docx":[["H179"],2573],"H180_3가지 평가인지오류에서 벗어나라.docx":[["H180","P114"],3210],"H181_GROWTH 대화법을 활용해 보세요.docx":[["H181","P115"],3261],"H182_과도한 불안에서 벗어나는 3가지 방법.docx":[["H182"],2387],"H183_고연차 구성원을 내 편으로 만드는 3가지 방법.docx":[["H183"],2244],"H184_피보팅을 통해 성공적인 변화 이끌기.docx":[["H184","P116"],2168],"H185_변화를 이끄는 메시징의 3가지 순간.docx":[["H185"],2628],"H186_슬기로운 분노 조절의 3가지 방법.docx":[["H186"],2535],"H187_보고의 설득력을 높이는 2가지 핵심 전략.docx":[["H187"],2083],"H188_문제상황 보고의 4원칙.docx":[["H188"],3102],"H189_당신만의 모서리를 개발하라.docx":[["H189"],2351],"H190_연결로 문제를 해결하자.docx":[["H190"],2258],"H191_열정의 그림자, 공격성! 어떻게 관리할 것인가.docx":[["H191"],2253],"H192_실수는 관리하고, 실패는 활용하라.docx":[["H192"],2397],"H193_불필요한 회의를 줄이는 2가지 기준.docx":[["H193"],2479],"H194_3단계 기대치부터 확인하라.docx":[["H194"],1720],"H195_효율적 회의를 위한 3가지 원칙.docx":[["H195"],2501],"H196_번아웃을 예방하는 Go & Kill 전략.docx":[["H196"],2093],"H197_성과로 이어지는 피드백 수용법 3단계.docx":[["H197"],2269],"H198_나만의 롤모델 조각 구성하기.docx":[["H198"],1374],"H199_업무 방향성을 점검하는 4가지 키워드.docx":[["H199"],1610],"H200_회사의 언어를 이해하라.docx":[["H200"],1938],"H201_시간 관리의 2가지 핵심 키워드.docx":[["H201"],1526],"H202_원활한 관계 형성을 돕는 3가지 말하기 방법.docx":[["H202"],1862],"H203_포스트 모템의 4가지 핵심 질문.docx":[["H203"],2241],"H204_AI의 대답을 정답으로 만들기 위한 3가지.docx":[["H204"],2623],"H205_업무 재설계를 위한 핵심 프로세스 3C.docx":[["H205"],2030],"H206_AI 활용 수준별 3가지 맞춤 전략.docx":[["H206"],3216],"H208_흔들리지 않는 프로의 자존감 운명애.docx":[["H208"],1828],"H209_구성원의 두려움을 낮춰주는 3가지 언어.docx":[["H209"],2914]};
-const SB={items:null, busy:false, log:''};
-async function scriptBody(file){
-  const zip=await JSZip.loadAsync(file); let xml=await zip.file('word/document.xml').async('string');
-  xml=xml.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g,'');   // 아래쪽 정보 표는 빼고 본문만
-  const t=xml.replace(/<w:tab\/>/g,'\t').replace(/<w:br\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'');
-  const ta=document.createElement('textarea'); ta.innerHTML=t;
-  let lines=ta.value.replace(/\r/g,'').split('\n');
-  const st=lines.findIndex(l=>l.trim()==='스크립트'); if(st>=0) lines=lines.slice(st+1);
-  const en=lines.findIndex(l=>l.trim().startsWith('에디터 확인사항')); if(en>=0) lines=lines.slice(0,en);
-  return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
-}
-function scriptBulkCard(){
-  const it=SB.items;
-  const todo=it? it.filter(x=>x.todo) : [];
-  return `<div class="card" id="sbCard"><h2>스크립트 일괄 등록</h2>
-    <p class="hint" style="margin:0">바탕화면 '스크립트' 폴더의 워드 파일을 모두 선택해 주세요(Ctrl+A). 정해 둔 ${Object.values(SCRIPT_MAP).reduce((a,x)=>a+x[0].length,0)}편에만 넣고, 이미 스크립트가 있는 영상과 확인이 필요한 파일은 건너뜁니다. 내용 요약은 바뀌지 않습니다.</p>
-    <label class="bulk-drop" id="sbDrop"><input type="file" id="sbFile" accept=".docx" multiple hidden><b>스크립트 파일 선택</b><span>.docx 파일 여러 개를 끌어다 놓거나 눌러서 선택하세요</span></label>
-    ${it?`<div class="hint">등록할 영상 <b>${todo.length}</b>편 · 이미 스크립트가 있어 건너뜀 ${it.filter(x=>x.has).length}편 · 확인 필요(글자 수 차이) ${it.filter(x=>x.warn).length}편 · 대상이 아닌 파일 ${SB.other.length}개</div>
-      <div class="sb-table"><table><tr><th>영상</th><th>파일</th><th>글자 수</th><th>상태</th></tr>${it.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.file)}</td><td>${x.text.length.toLocaleString()}</td><td>${x.has?'이미 있음 · 건너뜀':x.warn?'<b style="color:var(--warn)">글자 수 확인 필요 · 건너뜀</b>':x.missing?'DB에 영상 없음':'등록 예정'}</td></tr>`).join('')}</table></div>
-      ${SB.other.length?`<details><summary class="hint">대상이 아닌 파일 ${SB.other.length}개</summary><p class="hint">${SB.other.map(esc).join('<br>')}</p></details>`:''}
-      <div class="actions"><button type="button" class="primary" id="sbGo" ${todo.length&&!SB.busy?'':'disabled'}>${todo.length}편 등록</button></div>`:''}
-    ${SB.log?`<div class="bulk-log" id="sbLog">${esc(SB.log)}</div>`:''}</div>`;
-}
-async function scriptBulkRead(fileList){
-  SB.log='파일을 읽는 중…'; SB.items=null; render();
-  const by={}; S.videos.forEach(v=>by[v.id]=v);
-  const items=[], other=[];
-  for (const f of fileList){
-    const name=f.name.normalize('NFC'), m=SCRIPT_MAP[name];
-    if(!m){ if(/\.docx$/i.test(name)) other.push(name); continue; }
-    let text=''; try{ text=await scriptBody(f); }catch(e){ other.push(name+' (읽기 실패)'); continue; }
-    const warn=Math.abs(text.length-m[1])>Math.max(30, m[1]*0.03);
-    for (const id of m[0]){ const v=by[id]; items.push({id, file:name, text, has:!!(v&&v.script), missing:!v, warn, todo: !!v && !v.script && !warn && text.length>200}); }
-  }
-  items.sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
-  SB.items=items; SB.other=other; SB.log=''; render();
-}
-async function scriptBulkGo(){
-  if(SB.busy) return; const todo=SB.items.filter(x=>x.todo); if(!todo.length) return;
-  if(!confirm(todo.length+'편에 스크립트를 넣을까요?')) return;
-  SB.busy=true; let ok=0; const bad=[];
-  const say=s=>{ SB.log=s; const el=$('#sbLog'); if(el){ el.textContent=s; } else render(); };
-  for (let i=0;i<todo.length;i++){
-    const x=todo[i]; say(`${i+1}/${todo.length} ${x.id} 저장 중…`);
-    try{ await S.db.doc('videos/'+x.id).update({script:x.text, scriptName:x.file}); ok++; x.todo=false; x.has=true; }
-    catch(e){ bad.push(x.id+': '+(e?.message||e?.code||'실패')); if(e?.code==='locked'||e?.code==='invalid_argument') break; }
-  }
-  SB.busy=false; SB.log=`끝났습니다 · 저장 ${ok}편${bad.length?` · 실패 ${bad.length}건\n`+bad.join('\n'):''}`; render();
-}
-function bindScriptBulk(){
-  const inp=$('#sbFile'), drop=$('#sbDrop'); if(!inp) return;
-  inp.onchange=()=>{ if(inp.files.length) scriptBulkRead([...inp.files]); };
-  drop.addEventListener('dragover',e=>{ e.preventDefault(); drop.classList.add('on'); });
-  drop.addEventListener('dragleave',()=>drop.classList.remove('on'));
-  drop.addEventListener('drop',e=>{ e.preventDefault(); drop.classList.remove('on'); if(e.dataTransfer.files.length) scriptBulkRead([...e.dataTransfer.files]); });
-  $('#sbGo')?.addEventListener('click',scriptBulkGo);
 }
 
 /* ---------- sheet ---------- */
